@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For You</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f3f0;
+      padding: 40px 20px;
+    }
+
+    .start-screen {
+      text-align: center;
+      cursor: pointer;
+      transition: opacity 0.8s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .start-screen video {
+      max-width: 500px;
+      width: 100%;
+      border-radius: 12px;
+    }
+
+    .start-screen p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 0.9rem;
+      color: #999;
+    }
+
+    .start-screen.hidden {
+      opacity: 0;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .letter {
+      max-width: 600px;
+      width: 100%;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 1.2s ease, transform 1.2s ease;
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      position: relative;
+    }
+
+    .greeting {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 32px;
+    }
+
+    .body-text {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #222;
+    }
+
+    .body-text p {
+      margin-bottom: 16px;
+    }
+
+    .signoff {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: #111;
+      margin-top: 40px;
+    }
+
+    .gif {
+      margin-top: 32px;
+    }
+
+
+  </style>
+</head>
+<body>
+  <div class="start-screen" id="startScreen">
+    <video src="intro.mp4" autoplay loop muted playsinline></video>
+    <p>click anywhere to continue</p>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="greeting">Hey you,</div>
+    <div class="body-text">
+      <p>I've been trying to find the right words, and I don't think there are any that are big enough for what I feel.</p>
+      <p>You changed everything for me. The way I see mornings, the way music sounds, the way I think about the future — all of it has you in it.</p>
+      <p>This isn't easy to write, and I know it won't be easy to read. But I need you to know that every moment with you mattered. Every single one.</p>
+      <p>Thank you for being you. Thank you for letting me be me.</p>
+    </div>
+    <div class="signoff">Always yours 🍍🍀</div>
+    <div class="gif">
+      <img src="https://media1.tenor.com/m/ElyBxu_D98cAAAAd/crayon-shin-chan-crayon-shin-chan.gif" alt="Shinchan" style="width:160px;" />
+    </div>
+  </div>
+
+  <audio id="audio" src="song.mp3" preload="auto"></audio>
+
+  <script>
+    const startScreen = document.getElementById("startScreen");
+    const letter = document.getElementById("letter");
+    const audio = document.getElementById("audio");
+
+    audio.addEventListener("canplaythrough", () => {
+      startScreen.style.opacity = "1";
+    });
+
+    startScreen.addEventListener("click", () => {
+      startScreen.classList.add("hidden");
+      startScreen.querySelector("video").pause();
+      audio.currentTime = 3;
+      audio.play();
+
+      setTimeout(() => {
+        startScreen.style.display = "none";
+        letter.classList.add("visible");
+      }, 600);
+    });
+  </script>
+</body>
+</html>
